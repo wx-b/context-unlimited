@@ -1,15 +1,10 @@
-import sys
 import unittest
-from unittest.mock import MagicMock
-
-# Mock jsonschema before import
-mock_jsonschema = MagicMock()
-sys.modules["jsonschema"] = mock_jsonschema
-
+from unittest.mock import patch
 from context_unlimited.validate import validate_result, validate_request
 
 class TestValidation(unittest.TestCase):
-    def test_valid_result_call(self):
+    @patch("context_unlimited.validate.jsonschema.validate")
+    def test_valid_result_call(self, mock_validate):
         example = {
             "version": "rlm.solve.result.v1",
             "status": "ok",
@@ -19,17 +14,18 @@ class TestValidation(unittest.TestCase):
         validate_result(example)
         
         # Verify validate was called
-        mock_jsonschema.validate.assert_called()
-        args, _ = mock_jsonschema.validate.call_args
+        mock_validate.assert_called()
+        args, _ = mock_validate.call_args
         self.assertEqual(args[0], example)
         # Check if schema looks like our schema
         self.assertEqual(args[1]["title"], "rlm.solve result v1")
 
-    def test_valid_request_call(self):
+    @patch("context_unlimited.validate.jsonschema.validate")
+    def test_valid_request_call(self, mock_validate):
         example = {"query": "foo", "text": "bar"}
         validate_request(example)
-        mock_jsonschema.validate.assert_called()
-        args, _ = mock_jsonschema.validate.call_args
+        mock_validate.assert_called()
+        args, _ = mock_validate.call_args
         self.assertEqual(args[0], example)
         self.assertEqual(args[1]["title"], "rlm.solve request v1")
 

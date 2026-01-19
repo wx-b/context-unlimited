@@ -3,7 +3,10 @@ from context_unlimited.provider import resolve_provider_config
 
 class TestProviders(unittest.TestCase):
     def test_openrouter_preset(self):
-        env = {"OPENROUTER_HTTP_REFERER": "https://test.com"}
+        env = {
+            "OPENROUTER_HTTP_REFERER": "https://test.com",
+            "OPENROUTER_API_KEY": "sk-or-test"
+        }
         res = resolve_provider_config(provider_preset="openrouter", env=env)
         self.assertEqual(res["mode"], "openai_compatible")
         self.assertEqual(res["base_url"], "https://openrouter.ai/api/v1")
@@ -16,7 +19,10 @@ class TestProviders(unittest.TestCase):
         self.assertEqual(res["api_key_env"], "OLLAMA_API_KEY")
 
     def test_litellm_preset(self):
-        env = {"LITELLM_PROXY_API_BASE": "http://proxy:4000"}
+        env = {
+            "LITELLM_PROXY_API_BASE": "http://proxy:4000",
+            "LITELLM_PROXY_API_KEY": "sk-lite-test"
+        }
         res = resolve_provider_config(provider_preset="litellm_proxy", env=env)
         self.assertEqual(res["base_url"], "http://proxy:4000")
         self.assertEqual(res["api_key_env"], "LITELLM_PROXY_API_KEY")
@@ -27,7 +33,8 @@ class TestProviders(unittest.TestCase):
             "base_url": "http://my-endpoint/v1",
             "api_key_env": "MY_KEY"
         }
-        res = resolve_provider_config(provider=provider)
+        env = {"MY_KEY": "test-key"}
+        res = resolve_provider_config(provider=provider, env=env)
         self.assertEqual(res["base_url"], "http://my-endpoint/v1")
         self.assertEqual(res["api_key_env"], "MY_KEY")
 
