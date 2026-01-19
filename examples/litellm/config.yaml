@@ -1,0 +1,24 @@
+model_list:
+  - model_name: rlm-deep
+    litellm_params:
+      model: openrouter/anthropic/claude-3-opus
+      api_key: os.environ/OPENROUTER_API_KEY
+  
+  - model_name: rlm-local
+    litellm_params:
+      model: openai/meta-llama/Llama-3-70b-Instruct
+      api_base: http://localhost:8000/v1
+      api_key: os.environ/VLLM_API_KEY
+
+  - model_name: rlm-fast
+    litellm_params:
+      model: openai/llama3.1
+      api_base: http://localhost:11434/v1
+
+router_settings:
+  routing_strategy: latency-based-routing
+  enable_fallbacks: true
+
+litellm_settings:
+  drop_params: true
+  set_verbose: false

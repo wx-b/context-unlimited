@@ -1,0 +1,8 @@
+# Context Unlimited Mode (RLM-style)
+
+When a task involves repo-wide retrieval or structured JSON outputs:
+1.  **Deterministic Extraction**: Use local tools (rg, fd, python) to gather facts before synthesizing a response.
+2.  **Stateful Probing**: Prefer calling `python -u integrations/claude_code/rlm_runner.py` to persist state across complex investigations.
+3.  **Evidence-Backed**: Include evidence objects with `{path, excerpt, sha256}` to ensure results are mechanically verifiable.
+4.  **Integrated Skills**: Use the `context-unlimited` skill for automated probe-synthesize loops.
+5.  **Output Format**: If the user requests JSON, provide JSON only (no prose).

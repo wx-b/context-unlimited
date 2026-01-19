@@ -1,0 +1,2 @@
+Return raw JSON only (no prose). The JSON MUST validate against the provided JSON Schema (passed separately).
+If you cannot comply exactly, return an empty JSON array [].

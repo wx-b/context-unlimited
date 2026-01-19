@@ -1,0 +1,21 @@
+FROM python:3.12-slim
+
+# Minimal OS deps that prevent common TLS/build annoyances
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+# Preinstall the exact runtime deps DockerREPL expects.
+# Keep this minimal to reduce attack surface + image size.
+RUN python -m pip install --no-cache-dir --upgrade pip \
+  && python -m pip install --no-cache-dir \
+     dill==0.3.8 \
+     requests==2.32.3 \
+     regex==2024.11.6 \
+     orjson==3.10.12
+
+# Workspace mount point used by DockerREPL
+WORKDIR /workspace
+
+# Keep container alive; DockerREPL uses `docker exec python -c ...`
+CMD ["tail", "-f", "/dev/null"]

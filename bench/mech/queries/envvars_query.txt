@@ -1,0 +1,7 @@
+Return a JSON array of unique environment variable names (strings) read in context_unlimited/**/*.py via:
+- os.getenv("NAME", ...)
+- os.environ.get("NAME", ...)
+- os.environ["NAME"]
+Rules:
+- Output MUST be raw JSON only (no markdown, no prose).
+- Do not include env vars that are only written/set; only those that are read.

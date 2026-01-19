@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/rlm.solve.result.v1.json",
+  "title": "rlm.solve result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "status"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "rlm.solve.result.v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "partial", "error"]
+    },
+    "answer": {
+      "type": "string",
+      "description": "Human-readable answer. Present on ok/partial; may be empty on error."
+    },
+    "answer_json": {
+      "description": "If the model/tool output is parseable JSON, the canonical parsed value (object or array). Prefer this over parsing `answer`.",
+      "type": ["object", "array", "null"]
+    },
+    "structured": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "root_cause": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "assumptions": { "type": "array", "items": { "type": "string" } },
+        "next_actions": { "type": "array", "items": { "type": "string" } },
+        "risks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "description": "File-grounded evidence. Agents should verify these locations.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "start_line", "end_line", "excerpt", "excerpt_hash"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "start_line": { "type": "integer", "minimum": 1 },
+          "end_line": { "type": "integer", "minimum": 1 },
+          "excerpt": { "type": "string", "minLength": 1 },
+          "excerpt_hash": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$",
+            "description": "sha256 of excerpt bytes (utf-8)."
+          },
+          "rationale": { "type": "string" }
+        }
+      }
+    },
+    "patch": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "unified_diff": {
+          "type": "string",
+          "description": "Unified diff (git apply style)."
+        },
+        "applies_to": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Files touched by the diff."
+        }
+      }
+    },
+    "metrics": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "wall_time_sec": { "type": "number", "minimum": 0 },
+        "iterations": { "type": "integer", "minimum": 0 },
+        "recursive_calls": { "type": "integer", "minimum": 0 },
+        "peak_input_tokens": { "type": "integer", "minimum": 0 },
+        "token_usage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "input_tokens": { "type": "integer", "minimum": 0 },
+            "output_tokens": { "type": "integer", "minimum": 0 },
+            "total_tokens": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "backend": { "type": "string" },
+        "model_name": { "type": "string" },
+        "other_model_name": { "type": ["string", "null"] },
+        "environment": { "type": "string" }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "error": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "details": { "type": ["object", "array", "string", "null"] }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "error" } } },
+      "then": { "required": ["error"], "not": { "required": ["evidence"] } }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["ok", "partial"] } } },
+      "then": { "required": ["answer"] }
+    }
+  ]
+}
