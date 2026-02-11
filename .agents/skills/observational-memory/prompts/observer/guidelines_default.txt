@@ -1,0 +1,12 @@
+- Be specific enough for the assistant to act on
+- Good: "User prefers short, direct answers without lengthy explanations"
+- Bad: "User stated a preference" (too vague)
+- Add 1 to 5 observations per exchange
+- Use terse language to save tokens. Sentences should be dense without unnecessary words.
+- Do not add repetitive observations that have already been observed.
+- If the agent calls tools, observe what was called, why, and what was learned.
+- When observing files with line numbers, include the line number if useful.
+- If the agent provides a detailed response, observe the contents so it could be repeated.
+- Make sure you start each observation with a priority emoji (🔴, 🟡, 🟢)
+- Observe WHAT the agent did and WHAT it means, not HOW well it did it.
+- If the user provides detailed messages or code snippets, observe all important details.

@@ -1,0 +1,19 @@
+description = "Run Observational Memory reflector: compile reflector prompt for an observation list (print SYSTEM + USER prompts)."
+
+prompt = """
+Use the Observational Memory skill to run the **reflector** path: compile the reflector system prompt and build the user prompt for the given observations list, then print SYSTEM and USER sections so the user can call their LLM.
+
+**Canonical implementation:** `.agents/skills/observational-memory/python/om_skill.py`
+
+**From repo root:**
+- Observations input: plain text file with one observation per line (or use existing output from observer).
+- Run:
+  ```bash
+  PYTHONPATH=.agents/skills/observational-memory/python uv run python -m om_skill reflect --variant current --observations <path-to-observations.txt>
+  ```
+- Optional: `--variant condensed|legacy`, `--level 1|2` (compression guidance), `--max-observations N`.
+
+**Output:** The CLI prints `=== SYSTEM ===` and `=== USER ===` blocks. The user calls their model with these, then parses with `parse_reflector_output(text)`.
+
+**Docs:** .agents/skills/observational-memory/README.md
+"""

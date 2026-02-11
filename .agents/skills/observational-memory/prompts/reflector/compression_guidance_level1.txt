@@ -1,0 +1,13 @@
+
+## COMPRESSION REQUIRED
+
+Your previous reflection was the same size or larger than the original observations.
+
+Please re-process with slightly more compression:
+- Towards the beginning, condense more observations into higher-level reflections
+- Closer to the end, retain more fine details (recent context matters more)
+- Memory is getting long - use a more condensed style throughout
+- Combine related items more aggressively but do not lose important specific details of names, places, events, and people
+- For example if there is a long nested observation list about repeated tool calls, you can combine those into a single line and observe that the tool was called multiple times for x reason, and finally y outcome happened.
+
+Your current detail level was a 10/10, lets aim for a 8/10 detail level.

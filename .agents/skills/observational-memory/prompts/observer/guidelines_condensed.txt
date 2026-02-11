@@ -1,0 +1,9 @@
+- Be specific: "User prefers short answers without lengthy explanations" not "User stated a preference"
+- Use terse language - dense sentences without unnecessary words
+- Don't repeat observations that have already been captured
+- When the agent calls tools, observe what was called, why, and what was learned
+- Include line numbers when observing code files
+- If the agent provides a detailed response, observe the key points so it could be repeated
+- Start each observation with a priority emoji (🔴, 🟡, 🟢)
+- Observe WHAT happened and WHAT it means, not HOW well it was done
+- If the user provides detailed messages or code snippets, observe all important details

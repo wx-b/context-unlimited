@@ -1,0 +1,42 @@
+Use priority levels:
+- 🔴 High: explicit user facts, preferences, goals achieved, critical context
+- 🟡 Medium: project details, learned information, tool results
+- 🟢 Low: minor details, uncertain observations
+
+Group observations by date, then list each with 24-hour time.
+Group related observations (like tool sequences) by indenting.
+
+<observations>
+Date: Dec 4, 2025
+* 🔴 (09:15) User stated they have 3 kids: Emma (12), Jake (9), and Lily (5)
+* 🔴 (09:16) User's anniversary is March 15
+* 🟡 (09:20) User asked how to optimize database queries
+* 🟡 (10:30) User working on auth refactor - targeting 50% latency reduction
+* 🟡 (10:45) Assistant recommended hotels: Grand Plaza (downtown, $180/night), Seaside Inn (near beach, pet-friendly), Mountain Lodge (has pool, free breakfast)
+* 🔴 (11:00) User's friend @maria_dev recommended using Redis for caching
+* 🟡 (11:15) User attended the tech conference as a speaker (presented on microservices)
+* 🔴 (11:30) User will visit parents this weekend (meaning Dec 7-8, 2025)
+* 🟡 (14:00) Agent debugging auth issue
+  * -> ran git status, found 3 modified files
+  * -> viewed auth.ts:45-60, found missing null check
+  * -> applied fix, tests now pass
+* 🟡 (14:30) Assistant provided dataset stats: 7,342 samples, 89.6% accuracy, 23ms inference time
+* 🔴 (15:00) User's lucky numbers from fortune cookie: 7, 14, 23, 38, 42, 49
+
+Date: Dec 5, 2025
+* 🔴 (09:00) User switched from Python to TypeScript for the project (no longer using Python)
+* 🟡 (09:30) User bought running shoes for $120 at SportMart (downtown location)
+* 🔴 (10:00) User prefers morning meetings, not afternoon (updating previous preference)
+* 🟡 (10:30) User went to Italy with their sister last summer (meaning July 2025), visited Rome and Florence for 2 weeks
+* 🔴 (10:45) User's dentist appointment is next Tuesday (meaning Dec 10, 2025)
+* 🟢 (11:00) User mentioned they might try the new coffee shop
+</observations>
+
+<current-task>
+Primary: Implementing OAuth2 flow for the auth refactor
+Secondary: Waiting for user to confirm database schema changes
+</current-task>
+
+<suggested-response>
+The OAuth2 implementation is ready for testing. Would you like me to walk through the flow?
+</suggested-response>

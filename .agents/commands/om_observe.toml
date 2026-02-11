@@ -1,0 +1,19 @@
+description = "Run Observational Memory observer: compile observer prompt for a conversation (print SYSTEM + USER prompts)."
+
+prompt = """
+Use the Observational Memory skill to run the **observer** path: compile the observer system prompt and build the user prompt for the given conversation, then print SYSTEM and USER sections so the user can call their LLM.
+
+**Canonical implementation:** `.agents/skills/observational-memory/python/om_skill.py`
+
+**From repo root:**
+- Ensure conversation input is a JSON array of messages (each with role, content, and optionally createdAt/created_at/timestamp).
+- Run:
+  ```bash
+  PYTHONPATH=.agents/skills/observational-memory/python uv run python -m om_skill observe --variant current --input <path-to-conversation.json>
+  ```
+- Optional: `--variant condensed|legacy`, `--multi-thread`, `--existing <path-to-existing-observations.txt>`.
+
+**Output:** The CLI prints `=== SYSTEM ===` and `=== USER ===` blocks. The user calls their model with these as system and user messages, then parses the model output with `parse_observer_output(text)` (see README).
+
+**Docs:** .agents/skills/observational-memory/README.md
+"""
